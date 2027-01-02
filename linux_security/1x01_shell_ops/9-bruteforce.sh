@@ -1,2 +1,2 @@
 #!/bin/bash
-grep "Failed password" "$1" | grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' | sort | uniq -c | sort -nr | awk '{print $1, $2}'
+grep "Failed password" "$1" | awk '{print $(NF-3)}' | sort | uniq -c | sort -nr | awk '{print $1, $2}'
